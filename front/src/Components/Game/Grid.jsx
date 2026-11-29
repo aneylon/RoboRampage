@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import GridCell from "./GridCell";
 
-const Grid = ({ height, width }) => {
+const Grid = ({ height, width, displayElement }) => {
+  console.log(displayElement);
   const [myGrid, setMyGrid] = useState(null);
 
   const clickFunction = (id) => {
@@ -38,6 +39,7 @@ const Grid = ({ height, width }) => {
                       id={col}
                       click={clickFunction}
                       over={mouseOverFunction}
+                      displayElement={displayElement}
                     />
                   );
                 })}

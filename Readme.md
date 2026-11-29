@@ -6,6 +6,8 @@ React and JavaScrip experiments, in game form.
 
 ## TODO :
 
+- [ ] Pass JSX as prop to component
+  - [ ] Example : https://react.dev/learn/passing-props-to-a-component
 - [x] Add server logging
 
 - [x] Add Skeleton for loading content

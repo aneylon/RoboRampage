@@ -1,13 +1,18 @@
-const GridCell = ({ id, click, over }) => {
+const GridCell = ({ id, click, over, DisplayElement = { DefaultElement } }) => {
+  console.log(DisplayElement);
   return (
     <span
       className="grid-cell"
       onClick={() => click(id)}
       onMouseOver={() => over(id)}
     >
-      {id}
+      <DefaultElement content={id} />
     </span>
   );
+};
+
+const DefaultElement = ({ content = "test" }) => {
+  return <>{content}</>;
 };
 
 export default GridCell;
