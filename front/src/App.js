@@ -14,6 +14,7 @@ import NotFound from "./Components/NotFound/NotFound";
 import NewsList from "./Components/News/NewsList";
 import NewsItem from "./Components/News/NewsItem";
 import TicTacToe from "./Components/Game/TicTacToe";
+import ConnectFour from "./Components/Game/ConnectFour";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
             </Routes>
           </div>
           <TicTacToe />
+          <ConnectFour />
           <Version />
           <VersionModal />
         </VersionContextProvider>
