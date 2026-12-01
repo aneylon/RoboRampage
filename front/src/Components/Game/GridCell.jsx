@@ -1,5 +1,4 @@
 const GridCell = ({ id, click, over, DisplayElement = { DefaultElement } }) => {
-  console.log(DisplayElement);
   return (
     <span
       className="grid-cell"
