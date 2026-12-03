@@ -1,35 +1,33 @@
 import { useEffect, useState } from "react";
+import ConnectSquare from "./ConnectSquare";
 
 const ConnectFour = () => {
   const [currentPlayer, setCurrentPlayer] = useState("red");
   const [gameBoard, setGameBoard] = useState(Array(16).fill(null));
 
-  const newGameBoard = () => {
-    return Array(16).fill(null);
-  };
-
   const start = () => {
-    console.log("start button");
+    // TODO : Do the start things.
   };
 
   const restart = () => {
-    console.log("restart");
+    // TODO : Do the restart things.
   };
 
   const select = (id) => {
-    console.log("current player: ", currentPlayer, "square :", id);
-    let tempBoard = gameBoard.slice();
-    tempBoard[id] = currentPlayer;
-    console.log(tempBoard);
-    setGameBoard(tempBoard);
-    if (currentPlayer === "red") {
-      setCurrentPlayer("blue");
-    } else setCurrentPlayer("red");
+    if (gameBoard[id] === null) {
+      let tempBoard = gameBoard.slice();
+      tempBoard[id] = currentPlayer;
+      setGameBoard(tempBoard);
+      if (currentPlayer === "red") {
+        setCurrentPlayer("blue");
+      } else setCurrentPlayer("red");
+    } else {
+      // todo : need to notify user?
+    }
   };
 
   useEffect(() => {
-    console.log("start it up");
-    console.log(newGameBoard());
+    // TODO : Do I need to do these things?
   }, []);
 
   return (
@@ -41,18 +39,10 @@ const ConnectFour = () => {
       <div>Current Player : {currentPlayer}</div>
       <div className="board">
         <div className="row">
-          <button className="square" onClick={() => select(0)}>
-            {gameBoard[0]}
-          </button>
-          <button className="square" onClick={() => select(1)}>
-            {gameBoard[1]}
-          </button>
-          <button className="square" onClick={() => select(2)}>
-            {gameBoard[2]}
-          </button>
-          <button className="square" onClick={() => select(3)}>
-            {gameBoard[3]}
-          </button>
+          <ConnectSquare id={0} value={gameBoard[0]} click={() => select(0)} />
+          <ConnectSquare id={1} value={gameBoard[1]} click={() => select(1)} />
+          <ConnectSquare id={2} value={gameBoard[2]} click={() => select(2)} />
+          <ConnectSquare id={3} value={gameBoard[3]} click={() => select(3)} />
         </div>
       </div>
     </div>
