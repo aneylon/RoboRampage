@@ -3,7 +3,7 @@ import ConnectSquare from "./ConnectSquare";
 
 const ConnectFour = () => {
   const [currentPlayer, setCurrentPlayer] = useState("red");
-  const [gameBoard, setGameBoard] = useState(Array(16).fill(null));
+  const [gameBoard, setGameBoard] = useState(Array(42).fill(null));
 
   const start = () => {
     // TODO : Do the start things.
@@ -43,6 +43,182 @@ const ConnectFour = () => {
           <ConnectSquare id={1} value={gameBoard[1]} click={() => select(1)} />
           <ConnectSquare id={2} value={gameBoard[2]} click={() => select(2)} />
           <ConnectSquare id={3} value={gameBoard[3]} click={() => select(3)} />
+          <ConnectSquare id={4} value={gameBoard[4]} click={() => select(4)} />
+          <ConnectSquare id={5} value={gameBoard[5]} click={() => select(5)} />
+          <ConnectSquare id={6} value={gameBoard[6]} click={() => select(6)} />
+        </div>
+        <div className="row">
+          <ConnectSquare id={7} value={gameBoard[7]} click={() => select(7)} />
+          <ConnectSquare id={8} value={gameBoard[8]} click={() => select(8)} />
+          <ConnectSquare id={9} value={gameBoard[9]} click={() => select(9)} />
+          <ConnectSquare
+            id={10}
+            value={gameBoard[10]}
+            click={() => select(10)}
+          />
+          <ConnectSquare
+            id={11}
+            value={gameBoard[11]}
+            click={() => select(11)}
+          />
+          <ConnectSquare
+            id={12}
+            value={gameBoard[12]}
+            click={() => select(12)}
+          />
+          <ConnectSquare
+            id={13}
+            value={gameBoard[13]}
+            click={() => select(13)}
+          />
+        </div>
+        <div className="row">
+          <ConnectSquare
+            id={14}
+            value={gameBoard[14]}
+            click={() => select(14)}
+          />
+          <ConnectSquare
+            id={15}
+            value={gameBoard[15]}
+            click={() => select(15)}
+          />
+          <ConnectSquare
+            id={16}
+            value={gameBoard[16]}
+            click={() => select(16)}
+          />
+          <ConnectSquare
+            id={17}
+            value={gameBoard[17]}
+            click={() => select(17)}
+          />
+          <ConnectSquare
+            id={18}
+            value={gameBoard[18]}
+            click={() => select(18)}
+          />
+          <ConnectSquare
+            id={19}
+            value={gameBoard[19]}
+            click={() => select(19)}
+          />
+          <ConnectSquare
+            id={20}
+            value={gameBoard[20]}
+            click={() => select(20)}
+          />
+        </div>
+        <div className="row">
+          <ConnectSquare
+            id={21}
+            value={gameBoard[21]}
+            click={() => select(21)}
+          />
+          <ConnectSquare
+            id={22}
+            value={gameBoard[22]}
+            click={() => select(22)}
+          />
+          <ConnectSquare
+            id={23}
+            value={gameBoard[23]}
+            click={() => select(23)}
+          />
+          <ConnectSquare
+            id={24}
+            value={gameBoard[24]}
+            click={() => select(24)}
+          />
+          <ConnectSquare
+            id={25}
+            value={gameBoard[25]}
+            click={() => select(25)}
+          />
+          <ConnectSquare
+            id={26}
+            value={gameBoard[26]}
+            click={() => select(26)}
+          />
+          <ConnectSquare
+            id={27}
+            value={gameBoard[27]}
+            click={() => select(27)}
+          />
+        </div>
+        <div className="row">
+          <ConnectSquare
+            id={28}
+            value={gameBoard[28]}
+            click={() => select(28)}
+          />
+          <ConnectSquare
+            id={29}
+            value={gameBoard[29]}
+            click={() => select(29)}
+          />
+          <ConnectSquare
+            id={30}
+            value={gameBoard[30]}
+            click={() => select(30)}
+          />
+          <ConnectSquare
+            id={31}
+            value={gameBoard[31]}
+            click={() => select(31)}
+          />
+          <ConnectSquare
+            id={32}
+            value={gameBoard[32]}
+            click={() => select(32)}
+          />
+          <ConnectSquare
+            id={33}
+            value={gameBoard[33]}
+            click={() => select(33)}
+          />
+          <ConnectSquare
+            id={34}
+            value={gameBoard[34]}
+            click={() => select(34)}
+          />
+        </div>
+        <div className="row">
+          <ConnectSquare
+            id={35}
+            value={gameBoard[35]}
+            click={() => select(35)}
+          />
+          <ConnectSquare
+            id={36}
+            value={gameBoard[36]}
+            click={() => select(36)}
+          />
+          <ConnectSquare
+            id={37}
+            value={gameBoard[37]}
+            click={() => select(37)}
+          />
+          <ConnectSquare
+            id={38}
+            value={gameBoard[38]}
+            click={() => select(38)}
+          />
+          <ConnectSquare
+            id={39}
+            value={gameBoard[39]}
+            click={() => select(39)}
+          />
+          <ConnectSquare
+            id={40}
+            value={gameBoard[40]}
+            click={() => select(40)}
+          />
+          <ConnectSquare
+            id={41}
+            value={gameBoard[41]}
+            click={() => select(41)}
+          />
         </div>
       </div>
     </div>
