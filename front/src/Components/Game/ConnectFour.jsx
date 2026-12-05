@@ -3,6 +3,7 @@ import ConnectSquare from "./ConnectSquare";
 
 const ConnectFour = () => {
   const [currentPlayer, setCurrentPlayer] = useState("red");
+  const [winner, setWinner] = useState(null);
   const [gameBoard, setGameBoard] = useState(Array(42).fill(null));
 
   const start = () => {
@@ -13,6 +14,12 @@ const ConnectFour = () => {
     // TODO : Do the restart things.
   };
 
+  const checkForWinner = () => {
+    // todo : how to check for winner?
+    console.log("check for winner?");
+    setWinner(currentPlayer.toLocaleUpperCase());
+  };
+
   const select = (id) => {
     if (gameBoard[id] === null) {
       let tempBoard = gameBoard.slice();
@@ -21,6 +28,7 @@ const ConnectFour = () => {
       if (currentPlayer === "red") {
         setCurrentPlayer("blue");
       } else setCurrentPlayer("red");
+      checkForWinner();
     } else {
       // todo : need to notify user?
     }
@@ -35,8 +43,8 @@ const ConnectFour = () => {
       <h1>Connect Four</h1>
       <button onClick={start}>Start</button>
       <button onClick={restart}>Restart</button>
-      <button onClick={select}>select</button>
       <div>Current Player : {currentPlayer}</div>
+      {winner && <div>{winner}, A Winner is YOU!</div>}
       <div className="board">
         <div className="row">
           <ConnectSquare id={0} value={gameBoard[0]} click={() => select(0)} />
