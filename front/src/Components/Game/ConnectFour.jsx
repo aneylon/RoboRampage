@@ -20,6 +20,10 @@ const ConnectFour = () => {
     setWinner(currentPlayer.toLocaleUpperCase());
   };
 
+  const selectColumn = (id) => {
+    console.log("clicked column :", id);
+  };
+
   const select = (id) => {
     if (gameBoard[id] === null) {
       let tempBoard = gameBoard.slice();
@@ -45,6 +49,31 @@ const ConnectFour = () => {
       <button onClick={restart}>Restart</button>
       <div>Current Player : {currentPlayer}</div>
       {winner && <div>{winner}, A Winner is YOU!</div>}
+      <div className="board-two">
+        <div className="column">
+          <button className="row" onClick={() => selectColumn(1)}>
+            1
+          </button>
+          <button className="row" onClick={() => selectColumn(2)}>
+            2
+          </button>
+          <button className="row" onClick={() => selectColumn(3)}>
+            3
+          </button>
+          <button className="row" onClick={() => selectColumn(4)}>
+            4
+          </button>
+          <button className="row" onClick={() => selectColumn(5)}>
+            5
+          </button>
+          <button className="row" onClick={() => selectColumn(6)}>
+            6
+          </button>
+          <button className="row" onClick={() => selectColumn(7)}>
+            7
+          </button>
+        </div>
+      </div>
       <div className="board">
         <div className="row">
           <ConnectSquare id={0} value={gameBoard[0]} click={() => select(0)} />
