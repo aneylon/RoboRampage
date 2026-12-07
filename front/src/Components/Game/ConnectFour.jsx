@@ -5,6 +5,10 @@ const ConnectFour = () => {
   const [currentPlayer, setCurrentPlayer] = useState("red");
   const [winner, setWinner] = useState(null);
   const [gameBoard, setGameBoard] = useState(Array(42).fill(null));
+  const [newGameBoard, setNewGameBoard] = useState(
+    Array(7).fill(Array(6).fill(null)),
+  );
+  console.log(newGameBoard);
 
   const start = () => {
     // TODO : Do the start things.
