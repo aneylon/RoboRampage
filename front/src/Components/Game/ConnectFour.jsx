@@ -8,7 +8,6 @@ const ConnectFour = () => {
   const [newGameBoard, setNewGameBoard] = useState(
     Array(7).fill(Array(6).fill(null)),
   );
-  console.log(newGameBoard);
 
   const start = () => {
     // TODO : Do the start things.
@@ -16,16 +15,28 @@ const ConnectFour = () => {
 
   const restart = () => {
     // TODO : Do the restart things.
+    setNewGameBoard(Array(7).fill(Array(6).fill(null)));
   };
 
   const checkForWinner = () => {
     // todo : how to check for winner?
-    console.log("check for winner?");
+    // todo : check vertical
+    for (var i = 0; i < newGameBoard.length; i++) {
+      var count = 0;
+      for (var j = 0; j < newGameBoard[i].length; j++)
+        if (newGameBoard[i][j] === currentPlayer) count++;
+      if (count === 4) setWinner(currentPlayer);
+      if (newGameBoard[i][j] !== currentPlayer) break; // skip once it's clear this row won't 'win'
+    }
+    // todo : check horizontal
+    // todo : check diagonal left
+    // todo : check diagonal right
     setWinner(currentPlayer.toLocaleUpperCase());
   };
 
   const selectColumn = (id) => {
-    console.log("clicked column :", id);
+    // console.info("clicked column :", id);
+    checkForWinner();
   };
 
   const select = (id) => {
