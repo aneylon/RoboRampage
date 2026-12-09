@@ -15,6 +15,7 @@ import NewsList from "./Components/News/NewsList";
 import NewsItem from "./Components/News/NewsItem";
 import TicTacToe from "./Components/Game/TicTacToe";
 import ConnectFour from "./Components/Game/ConnectFour";
+import AddNews from "./Components/News/AddNews";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
+          <AddNews />
           <TicTacToe />
           <ConnectFour />
           <Version />
