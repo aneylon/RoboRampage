@@ -29,4 +29,26 @@ router.get("/:id", (req, res) => {
   res.json(newsItems[id]);
 });
 
+// TODO : Protect this route
+
+router.post("/", (req, res) => {
+  const { title, content } = req.body;
+  date = new Date();
+  publishDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getYear()}`;
+  // newsItems.push({
+  //   title, content,
+  //   id: newsItems.length + 1,
+  //   author : 'admin', // TODO Get username / id ?
+  //   modDate: publishDate,
+  //   publishDate
+  // })
+  res.json({
+    message: "Added news item.",
+    newsItem: {
+      title,
+      content,
+    },
+  });
+});
+
 module.exports = router;
