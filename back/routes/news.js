@@ -43,7 +43,7 @@ router.post("/", (req, res) => {
   //   publishDate
   // })
   res.json({
-    message: "Added news item.",
+    message: "Success : Added news item.",
     newsItem: {
       title,
       content,

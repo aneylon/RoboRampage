@@ -1,15 +1,30 @@
 import { useEffect, useState } from "react";
 import Spinner from "../Loading/Spinner";
+import useFetch from "../../Hooks/useFetch";
 
 const AddNews = () => {
   const [newsTitle, setNewsTitle] = useState(null);
   const [newsContent, setNewsContent] = useState(null);
   const [inputValid, setInputValid] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const { data, loading, error, request } = useFetch();
 
   const addNews = () => {
-    // TODO : send new news item to backend
-    // console.log(newsTitle, newsContent);
+    setShowSuccess(false);
+    request("http://localhost:4200/news", "POST", {
+      title: newsTitle,
+      content: newsContent,
+    });
   };
+
+  useEffect(() => {
+    if (data?.message.toLowerCase().includes("success")) {
+      setNewsTitle("");
+      setNewsContent("");
+      setShowSuccess(true);
+    }
+  }, [data]);
 
   useEffect(() => {
     if (
@@ -28,9 +43,21 @@ const AddNews = () => {
     <div>
       <h1>Add News</h1>
       <div>
-        <div>
-          <Spinner />
-        </div>
+        {showSuccess && (
+          <div>
+            <h2>News Item added.</h2>
+          </div>
+        )}
+        {error && (
+          <div>
+            <span className="errorText">{error}</span>
+          </div>
+        )}
+        {loading && (
+          <div>
+            <Spinner />
+          </div>
+        )}
         <span>Title : </span>
         <input
           type="text"
