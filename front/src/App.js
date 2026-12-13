@@ -34,7 +34,6 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
-          <AddNews />
           <TicTacToe />
           <ConnectFour />
           <Version />

@@ -5,6 +5,7 @@ import NewsItem from "./NewsItem";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { NavLink } from "react-router";
+import AddNews from "./AddNews";
 
 const NewsList = () => {
   const { request, data, loading, error } = useFetch();
@@ -19,6 +20,7 @@ const NewsList = () => {
   return (
     <div>
       <h1>News List!</h1>
+      <AddNews />
       {loading && (
         <div>
           <h2>
