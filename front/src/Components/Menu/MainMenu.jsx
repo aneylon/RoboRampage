@@ -1,4 +1,4 @@
-const MainMenu = ({ showSettingsMenu, showSavesMenu }) => {
+const MainMenu = ({ showSettingsMenu, showSavesMenu, showNewGameMenu }) => {
   return (
     <div>
       <div>
@@ -7,7 +7,7 @@ const MainMenu = ({ showSettingsMenu, showSavesMenu }) => {
         </button>
       </div>
       <div>
-        <button className="game-button">
+        <button className="game-button" onClick={showNewGameMenu}>
           <span>New Game</span>
         </button>
       </div>
