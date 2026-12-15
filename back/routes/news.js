@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const NewsItem = require("../models/News");
 
 const newsItems = [
   {
@@ -34,7 +35,7 @@ router.get("/:id", (req, res) => {
 router.post("/", (req, res) => {
   const { title, content } = req.body;
   date = new Date();
-  publishDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getYear()}`;
+  publishDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
   // newsItems.push({
   //   title, content,
   //   id: newsItems.length + 1,
@@ -42,6 +43,16 @@ router.post("/", (req, res) => {
   //   modDate: publishDate,
   //   publishDate
   // })
+  let newNews = new NewsItem({
+    title,
+    content,
+    author: "test",
+    publishDate,
+    modDate: publishDate,
+  });
+  newNews.save().then((res) => {
+    console.log("saved?", res);
+  });
   res.json({
     message: "Success : Added news item.",
     newsItem: {

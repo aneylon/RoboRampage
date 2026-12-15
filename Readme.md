@@ -6,6 +6,12 @@ React and JavaScrip experiments, in game form.
 
 ## TODO :
 
+- [x] Add Mongoose
+
+- [ ] Split out Models, Controllers and Routes
+
+- [ ] Add JSDOC comments
+
 - [ ] Pass JSX as prop to component
   - [ ] Example : https://react.dev/learn/passing-props-to-a-component
 - [x] Add server logging
