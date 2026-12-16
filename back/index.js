@@ -19,6 +19,7 @@ app.use(bodyParser.json());
 const auth = require("./routes/auth");
 const news = require("./routes/news");
 const game = require("./routes/game");
+const feedback = require("./routes/feedback");
 
 app.get("/", (req, res) => {
   res.send("Hello Robo!");
@@ -27,6 +28,7 @@ app.get("/", (req, res) => {
 app.use("/auth", auth);
 app.use("/news", news);
 app.use("/game", game);
+app.use("/feedback", feedback);
 
 mongoose
   .connect(mongo_uri)
