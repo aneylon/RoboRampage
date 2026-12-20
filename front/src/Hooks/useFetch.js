@@ -9,6 +9,13 @@ const useFetch = () => {
     "Content-Type": "application/json",
   };
 
+  /**
+   *
+   * @param {String} url
+   * @param {String} method
+   * @param {Object} body
+   * @returns
+   */
   const request = async (url, method = "GET", body) => {
     setLoading(true);
     /// TODO : Figure out auth headers.
