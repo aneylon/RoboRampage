@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import useFetch from "../../Hooks/useFetch";
 import Spinner from "../Loading/Spinner";
+import { AuthContext } from "../../Context/authContext";
 
 const SignIn = () => {
   const [email, setEmail] = useState(null);
@@ -9,21 +10,22 @@ const SignIn = () => {
   const [password, setPassword] = useState(null);
   const [passwordError, setPasswordError] = useState(false);
 
-  const { data, loading, error, request } = useFetch();
+  const { loading, error, request } = useFetch();
+  const { SignInUser } = useContext(AuthContext);
 
   const navigate = useNavigate();
 
-  const signIn = () => {
-    request("http://localhost:4200/auth/signin", "POST", {
+  const signIn = async () => {
+    let result = await request("http://localhost:4200/auth/signin", "POST", {
       email,
       password,
     });
+    if (result.message.includes("success")) {
+      let { email, id, token } = result;
+      SignInUser({ email, id, token });
+      navigate("/");
+    }
   };
-
-  useEffect(() => {
-    // TODO : Navigate only on success
-    if (data?.message.includes("success")) navigate("/");
-  }, [data, navigate]);
 
   useEffect(() => {
     // TODO : show correct error if error

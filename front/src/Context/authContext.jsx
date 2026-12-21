@@ -7,7 +7,7 @@ const AuthContextProvider = (props) => {
 
   const SignInUser = (user) => {
     setUser(user);
-    sessionStorage.setItem("RoboUser", user);
+    sessionStorage.setItem("RoboUser", JSON.stringify(user));
   };
 
   const SignOutUser = () => {

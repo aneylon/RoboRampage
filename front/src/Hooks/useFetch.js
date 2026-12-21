@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../Context/authContext";
 
 const useFetch = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const { user } = useContext(AuthContext);
 
   let headers = {
     "Content-Type": "application/json",
   };
-
+  if (user) {
+    headers = { ...headers, Authorization: `Bearer ${user.token}` };
+  }
   /**
    *
    * @param {String} url
