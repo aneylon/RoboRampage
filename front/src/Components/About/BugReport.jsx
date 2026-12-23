@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Spinner from "../Loading/Spinner";
 import useFetch from "../../Hooks/useFetch";
+import { AuthContext } from "../../Context/authContext";
 
 const BugReport = () => {
   // TODO : Get logged in user info?
-  const [email, setEmail] = useState(null);
+  const { user } = useContext(AuthContext);
+  console.log({ user });
+  const [email, setEmail] = useState(user ? user.email : null);
   const [bugOrFeedback, setBugOrFeedback] = useState(null);
   const [showSuccess, setShowSuccess] = useState(false);
   const [inputValid, setInputValid] = useState(false);

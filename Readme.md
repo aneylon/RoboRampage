@@ -36,11 +36,17 @@ React and JavaScrip experiments, in game form.
   - [ ] Styling
 
 - [ ] Auth
-  - [ ] Context
-  - [ ] Sign Up
-  - [ ] Sign In
+  - [x] Context
+  - [x] Sign Up
+  - [x] Sign In
   - [x] Sign Out
-  - [ ] Pass token in fetch
+  - [x] Pass token in fetch
+  - [ ] Username / alias
+  - [ ] Change password
+  - [ ] Show correct error messages
+    - [ ] Sign up
+    - [ ] Sign In
+    - [ ] password
 
 - [ ] Skeleton UI for game
   - [x] Reusable Button
@@ -55,7 +61,7 @@ React and JavaScrip experiments, in game form.
   - [x] basic
   - [x] promise
   - [x] async await
-  - [ ] headers
+  - [x] headers
 
 - [x] version context
 

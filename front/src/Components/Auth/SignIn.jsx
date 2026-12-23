@@ -20,7 +20,7 @@ const SignIn = () => {
       email,
       password,
     });
-    if (result.message.includes("success")) {
+    if (result?.message.includes("success")) {
       let { email, id, token } = result;
       SignInUser({ email, id, token });
       navigate("/");
