@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const NewsItem = require("../models/News");
+const loggingMiddleWare = require("../middleware/logger");
 
 const newsItems = [
   {
@@ -20,6 +21,8 @@ const newsItems = [
     author: "admin",
   },
 ];
+
+router.use(loggingMiddleWare);
 
 router.get("/", (req, res) => {
   res.send(newsItems);

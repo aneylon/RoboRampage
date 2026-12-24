@@ -7,6 +7,7 @@ React and JavaScrip experiments, in game form.
 ## TODO :
 
 - [x] Add Mongoose
+- [x] API Logging middleware
 
 - [ ] Split out Models, Controllers and Routes
 
@@ -43,6 +44,8 @@ React and JavaScrip experiments, in game form.
   - [x] Pass token in fetch
   - [ ] Username / alias
   - [ ] Change password
+  - [ ] Add Admin role
+  - [ ] server side auth middleware
   - [ ] Show correct error messages
     - [ ] Sign up
     - [ ] Sign In
