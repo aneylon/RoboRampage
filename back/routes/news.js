@@ -3,6 +3,8 @@ const router = express.Router();
 const NewsItem = require("../models/News");
 const loggingMiddleWare = require("../middleware/logger");
 
+const requireAuth = require("../middleware/requireAuth");
+
 const newsItems = [
   {
     id: 1,
@@ -34,6 +36,7 @@ router.get("/:id", (req, res) => {
 });
 
 // TODO : Protect this route
+router.use(requireAuth);
 
 router.post("/", (req, res) => {
   const { title, content } = req.body;
