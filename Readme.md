@@ -6,8 +6,16 @@ React and JavaScrip experiments, in game form.
 
 ## TODO :
 
+- [ ] Fix how errors from back are displayed on the front.
+- [ ] Add user name and updating
+- [ ] Add password reset
+
+- [ ] Add admin role to users
+- [ ] Add user management for admin
+
 - [x] Add Mongoose
 - [x] API Logging middleware
+- [x] API Auth Middleware
 
 - [ ] Split out Models, Controllers and Routes
 
